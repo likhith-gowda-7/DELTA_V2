@@ -118,7 +118,25 @@ export default function SingleChat({ chat, onUpdateGroupClick }) {
       const response = await messagesAPI.sendMessage(chat._id, messagePayload);
       const messageData = response;
 
-      // Emit socket event for real-time delivery
+      // Optimistically add the message to the local store so it renders immediately
+      addMessage({
+        _id: messageData._id,
+        content: messageData.content,
+        sender: {
+          _id: user._id,
+          name: user.name,
+          avatar: user.avatar,
+        },
+        chat: chat._id,
+        fileUrl: messageData.fileUrl,
+        fileType: messageData.fileType,
+        fileName: messageData.fileName,
+        fileSize: messageData.fileSize,
+        readBy: messageData.readBy || [],
+        createdAt: messageData.createdAt || new Date().toISOString(),
+      });
+
+      // Emit socket event for real-time delivery to other participants
       socket.emit("send_message", {
         chatId: chat._id,
         content: messageData.content,

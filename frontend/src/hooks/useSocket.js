@@ -120,8 +120,20 @@ export const useSocket = () => {
       newSocket.on("receive_message", (message) => {
         log(`Message received in chat: ${message.chatId}`);
         const currentChat = selectedChatRef.current;
+
+        // Skip messages sent by the current user — already added optimistically
+        const currentUserId = useAuthStore.getState().user?._id;
+        if (message.sender?._id === currentUserId || message.sender === currentUserId) {
+          log(`Skipping own message echo: ${message._id}`);
+          return;
+        }
+
         if (currentChat?._id === message.chatId) {
-          addMessage(message);
+          // Deduplicate: don't add if message already exists
+          const existing = useChatStore.getState().messages;
+          if (!existing.some((m) => m._id === message._id)) {
+            addMessage(message);
+          }
         } else {
           // Message is for a non-active chat — bump unread counter
           useChatStore.getState().incrementUnread(message.chatId);
