@@ -69,6 +69,11 @@ DELTA-REBUILD/
 │   │   ├── store/         # Zustand stores (auth, chat, call, notification, socket, UI, toast)
 │   │   └── styles/
 │   └── package.json
+├── docs/                  # Project documentation
+│   ├── ARCHITECTURE.md
+│   ├── API_DOCUMENTATION.md
+│   ├── GETTING_STARTED.md
+│   └── phases/            # Phase planning & session summaries
 └── README.md
 ```
 
@@ -276,10 +281,18 @@ disconnect → check other sockets
 
 MIT
 
+## Documentation
+
+| Document | Description |
+|---|---|
+| [ARCHITECTURE.md](./docs/ARCHITECTURE.md) | System architecture & design decisions |
+| [API_DOCUMENTATION.md](./docs/API_DOCUMENTATION.md) | Full API reference |
+| [GETTING_STARTED.md](./docs/GETTING_STARTED.md) | Detailed setup guide |
+| [docs/phases/](./docs/phases/) | Phase planning, session summaries & testing guides |
+
 ---
 
 **Project Status**: ✅ Core complete — Phases A–F done. Phase 7b (SFU) planned.
-**Last Updated**: 2026-06-29
+**Last Updated**: 2026-08-21
 **Maintainer**: Likhith Gowda
-**Architecture**: See [ARCHITECTURE.md](./ARCHITECTURE.md)
-
+**Architecture**: See [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md)
